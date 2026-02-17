@@ -1,0 +1,72 @@
+// Librerias
+//******************************************/
+#include <Arduino.h>
+#include <stdint.h>
+//Paso 1. Incluir la librería LiquidCrystal
+#include <LiquidCrystal.h>
+//******************************************/
+// Definiciones
+//******************************************/
+//Paso 2. Definimos que pines vamos a utilizar
+#define rs 21
+#define en 19
+#define d4 18
+#define d5 5
+#define d6 4
+#define d7 2
+#define adc 34
+#define antiBounce 300
+//******************************************/
+// Prototipos de funciones
+//******************************************/
+
+//******************************************/
+// Variables globales
+//******************************************/
+float raw; 
+float vbit; 
+
+//Paso 3. Instanciar objeto LCD
+LiquidCrystal lcd(rs,en,d4,d5,d6,d7); 
+//******************************************/
+// ISRs Rutinas de Interrupcion
+//******************************************/
+
+//******************************************/
+// Configuracion
+//******************************************/
+void setup() {
+// put your setup code here, to run once:
+
+//Paso 4. Iniciar LCD
+lcd.begin(16,2); //Columnas y filas a utilizar
+
+lcd.clear(); //Limpiar cualquier dato guardado al inicializar el LCD
+
+lcd.setCursor(0,0); //Imprimir a partir de la primera columna en la primera fila
+lcd.print("Voltaje:");
+
+// Config ADC
+analogReadResolution(12);
+analogSetPinAttenuation(adc, ADC_11db);
+}
+//******************************************/
+// Loop Principal
+//******************************************/
+void loop() {
+  raw = analogRead(adc); //Lecturas analógicas de los potenciómetros
+  
+  vbit = (raw*3.3)/4095; //Conversión de bits a voltaje
+
+  lcd.setCursor(0,1);
+  lcd.print("                "); //"Limpiar" valores que se sobrepasen al reducir el número
+  delay(10);
+  lcd.setCursor(0,1);
+  lcd.print(vbit,3); //Imprimir la variable en el LCD
+  delay(300);
+
+
+}
+//******************************************/
+// Otras funciones
+//******************************************/
