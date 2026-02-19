@@ -2,12 +2,12 @@
 //******************************************/
 #include <Arduino.h>
 #include <stdint.h>
-//Paso 1. Incluir la librería LiquidCrystal
+//Incluir la librería LiquidCrystal
 #include <LiquidCrystal.h>
 //******************************************/
 // Definiciones
 //******************************************/
-//Paso 2. Definimos que pines vamos a utilizar
+//Definimos que pines vamos a utilizar
 #define rs 21
 #define en 19
 #define d4 18
@@ -23,11 +23,11 @@
 //******************************************/
 // Variables globales
 //******************************************/
-float raw; 
-float vbit; 
+float raw; //Dato para señal recibida en bits
+float vbit; //Dato para señal convertida a voltios
 
-//Paso 3. Instanciar objeto LCD
-LiquidCrystal lcd(rs,en,d4,d5,d6,d7); 
+//Instanciar objeto LCD
+LiquidCrystal lcd(rs,en,d4,d5,d6,d7); //Configuración de LCD para leer 4 bits
 //******************************************/
 // ISRs Rutinas de Interrupcion
 //******************************************/
@@ -47,8 +47,8 @@ lcd.setCursor(0,0); //Imprimir a partir de la primera columna en la primera fila
 lcd.print("Voltaje:");
 
 // Config ADC
-analogReadResolution(12);
-analogSetPinAttenuation(adc, ADC_11db);
+analogReadResolution(12); //Definir la resolución a 12 bits
+analogSetPinAttenuation(adc, ADC_11db); //Definir el rango medible a 11 decibeles = 0 - 3.3 V
 }
 //******************************************/
 // Loop Principal
